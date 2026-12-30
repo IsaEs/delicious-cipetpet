@@ -1,0 +1,23 @@
+[package]
+name = "cipetpet-mic"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+publish = false
+
+[dependencies]
+gpui = { version = "=0.2.2", default-features = false, features = ["font-kit", "windows-manifest"] }
+cipetpet-native = "=0.1.0"
+async-channel = "2"
+
+[build-dependencies]
+cc = "1"
+
+[profile.dev]
+debug = 0
+
+[target.'cfg(windows)'.dependencies]
+cpal = "0.16"
+
+[profile.release]
+strip = "symbols"

@@ -1,0 +1,32 @@
+name: DemoApp Windows
+on:
+  push:
+    branches: ['release/demoapp-*']
+    paths: ['cipetpet-mic/**', '.github/workflows/demoapp.yml']
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: cipetpet-mic
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: rustup update stable --no-self-update
+      - run: cargo +stable build --release --locked
+      - name: Package and exercise live preview and final decoding
+        run: |
+          ./build-windows.ps1
+          $env:CIPETPET_HOME = Join-Path $env:RUNNER_TEMP 'Cipetpet Test'
+          $p = Start-Process -FilePath 'target/demo/Cipetpet.exe' -ArgumentList '--smoke-test' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "STT failed ($($p.ExitCode))" }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: demoapp-windows
+          path: cipetpet-mic/target/Cipetpet-DemoApp-windows-x64.zip
+          if-no-files-found: error

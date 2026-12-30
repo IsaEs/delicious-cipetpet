@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>Cipetpet</string>
+<key>CFBundleDisplayName</key><string>Cipetpet</string>
+<key>CFBundleExecutable</key><string>cipetpet-mic</string>
+<key>CFBundleIdentifier</key><string>dev.cipetpet.mic</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleShortVersionString</key><string>0.1.0</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSMicrophoneUsageDescription</key><string>Konuşmanızı bu Mac üzerinde yazıya dökmek için mikrofon erişimi gerekiyor. Ses kaydı dosyaya yazılmaz.</string>
+</dict></plist>
